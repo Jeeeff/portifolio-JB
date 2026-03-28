@@ -1,0 +1,264 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>404 — Página Não Encontrada | Jefferson Bernardo</title>
+
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='7' fill='%23030712'/><rect x='1' y='1' width='30' height='30' rx='6' fill='none' stroke='%2300f5ff' stroke-width='1.5' opacity='0.6'/><text x='50%' y='53%' dominant-baseline='middle' text-anchor='middle' font-family='monospace' font-weight='900' font-size='13' fill='%2300f5ff'>JB</text></svg>" />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700;900&family=Inter:wght@300;400;500&family=JetBrains+Mono:wght@300;400;500&display=swap" rel="stylesheet" />
+
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --bg:      #030712;
+      --cyan:    #00f5ff;
+      --purple:  #7c3aed;
+      --text-1:  #f1f5f9;
+      --text-2:  #94a3b8;
+      --text-3:  #475569;
+      --green:   #22c55e;
+      --f-display: 'Orbitron', sans-serif;
+      --f-body:    'Inter', sans-serif;
+      --f-code:    'JetBrains Mono', monospace;
+    }
+
+    html, body {
+      height: 100%; width: 100%;
+      background: var(--bg);
+      color: var(--text-1);
+      font-family: var(--f-body);
+      overflow: hidden;
+    }
+
+    /* ---- Canvas BG ---- */
+    #bg-canvas {
+      position: fixed; inset: 0; z-index: 0;
+      pointer-events: none;
+    }
+
+    /* ---- Grain overlay ---- */
+    body::after {
+      content: '';
+      position: fixed; inset: 0; z-index: 1;
+      pointer-events: none;
+      opacity: 0.028;
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='180' height='180' filter='url(%23n)' opacity='1'/%3E%3C/svg%3E");
+      animation: grain 0.8s steps(2) infinite;
+    }
+    @keyframes grain {
+      0%,100% { background-position: 0 0; }
+      25%      { background-position: 60px -30px; }
+      50%      { background-position: -40px 80px; }
+      75%      { background-position: 90px 40px; }
+    }
+
+    /* ---- Main container ---- */
+    .container {
+      position: relative; z-index: 10;
+      height: 100vh;
+      display: flex; flex-direction: column;
+      align-items: center; justify-content: center;
+      gap: 1.2rem; text-align: center;
+      padding: 2rem;
+    }
+
+    /* ---- 404 Glitch ---- */
+    .glitch-404 {
+      font-family: var(--f-display); font-weight: 900;
+      font-size: clamp(6rem, 20vw, 14rem);
+      color: var(--cyan);
+      letter-spacing: -4px; line-height: 1;
+      position: relative;
+      text-shadow: 0 0 40px rgba(0,245,255,0.5);
+      animation: glitch404 3.5s infinite;
+    }
+    .glitch-404::before,
+    .glitch-404::after {
+      content: '404';
+      position: absolute; top: 0; left: 0; width: 100%; height: 100%;
+    }
+    .glitch-404::before {
+      color: var(--purple); clip-path: polygon(0 20%, 100% 20%, 100% 40%, 0 40%);
+      animation: glitchSlice1 3.5s infinite;
+    }
+    .glitch-404::after {
+      color: var(--cyan); clip-path: polygon(0 60%, 100% 60%, 100% 78%, 0 78%);
+      animation: glitchSlice2 3.5s infinite;
+    }
+
+    @keyframes glitch404 {
+      0%,90%,100% { transform: translate(0); }
+      92%          { transform: translate(-3px, 1px); }
+      94%          { transform: translate(3px, -1px); }
+      96%          { transform: translate(-2px, 2px); }
+    }
+    @keyframes glitchSlice1 {
+      0%,89%,100% { transform: translate(0); opacity: 0; }
+      90%          { transform: translate(-6px, 0); opacity: 0.8; }
+      91%          { transform: translate(4px, 0); opacity: 0.8; }
+      92%          { opacity: 0; }
+    }
+    @keyframes glitchSlice2 {
+      0%,92%,100% { transform: translate(0); opacity: 0; }
+      93%          { transform: translate(6px, 0); opacity: 0.7; }
+      94%          { transform: translate(-4px, 0); opacity: 0.7; }
+      95%          { opacity: 0; }
+    }
+
+    /* ---- Status badge ---- */
+    .status-badge {
+      font-family: var(--f-code); font-size: 0.78rem;
+      color: #f59e0b; border: 1px solid rgba(245,158,11,0.35);
+      background: rgba(245,158,11,0.06); border-radius: 20px;
+      padding: 0.28rem 1rem; letter-spacing: 0.08em;
+      text-transform: uppercase;
+    }
+
+    /* ---- Heading ---- */
+    h1 {
+      font-family: var(--f-display); font-size: clamp(1.1rem, 3vw, 1.8rem);
+      font-weight: 700; color: var(--text-1);
+      letter-spacing: 0.04em;
+    }
+    h1 .accent { color: var(--cyan); }
+
+    /* ---- Description ---- */
+    .description {
+      font-size: 0.97rem; color: var(--text-2); max-width: 480px; line-height: 1.65;
+    }
+
+    /* ---- Terminal block ---- */
+    .terminal {
+      font-family: var(--f-code); font-size: 0.8rem;
+      color: var(--cyan); background: rgba(0,245,255,0.03);
+      border: 1px solid rgba(0,245,255,0.14); border-radius: 10px;
+      padding: 1rem 1.4rem; text-align: left;
+      max-width: 440px; width: 100%;
+    }
+    .terminal .t-err  { color: #f87171; }
+    .terminal .t-warn { color: #f59e0b; }
+    .terminal .t-ok   { color: var(--green); }
+    .terminal div { margin-bottom: 0.2rem; }
+    .cursor-blink { display: inline-block; width: 8px; height: 1em; background: var(--cyan); vertical-align: text-bottom; animation: blink 1s step-start infinite; }
+    @keyframes blink { 0%,100% { opacity: 1; } 50% { opacity: 0; } }
+
+    /* ---- Back button ---- */
+    .btn-home {
+      display: inline-flex; align-items: center; gap: 0.55rem;
+      font-family: var(--f-display); font-size: 0.85rem; font-weight: 700;
+      letter-spacing: 0.08em; text-transform: uppercase; text-decoration: none;
+      color: var(--bg); background: var(--cyan);
+      border: none; border-radius: 8px;
+      padding: 0.75rem 2rem; cursor: pointer;
+      box-shadow: 0 0 20px rgba(0,245,255,0.35);
+      transition: transform 0.2s, box-shadow 0.2s, background 0.2s;
+    }
+    .btn-home:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 0 36px rgba(0,245,255,0.55);
+      background: #20f8ff;
+    }
+    .btn-home svg { width: 16px; height: 16px; stroke: currentColor; fill: none; }
+
+    /* ---- Footer note ---- */
+    .footer-note {
+      position: fixed; bottom: 1.5rem; left: 50%; transform: translateX(-50%);
+      font-family: var(--f-code); font-size: 0.72rem; color: var(--text-3);
+      white-space: nowrap; z-index: 10;
+    }
+    .footer-note a { color: var(--cyan); text-decoration: none; }
+    .footer-note a:hover { text-decoration: underline; }
+  </style>
+</head>
+<body>
+
+  <canvas id="bg-canvas"></canvas>
+
+  <div class="container">
+    <div class="status-badge">⚠ ERROR 404 — NOT FOUND</div>
+
+    <div class="glitch-404">404</div>
+
+    <h1>Página <span class="accent">não encontrada</span></h1>
+
+    <p class="description">
+      A rota que você tentou acessar não existe ou foi movida para outro setor do sistema.
+    </p>
+
+    <div class="terminal">
+      <div class="t-err">> ERROR: path resolution failed</div>
+      <div class="t-warn">> Scanning available routes…</div>
+      <div class="t-ok">> Redirect available: <strong>/index.html</strong></div>
+      <div>> Awaiting command<span class="cursor-blink"></span></div>
+    </div>
+
+    <a href="index.html" class="btn-home">
+      <svg viewBox="0 0 24 24" stroke-width="2.5"><polyline points="15 18 9 12 15 6"/></svg>
+      Voltar ao Portfólio
+    </a>
+  </div>
+
+  <p class="footer-note">
+    <a href="index.html">jefferson-bernardo.dev</a> &nbsp;/&nbsp; JB.OS v2.4.0
+  </p>
+
+  <!-- Three.js r128 -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+  <script>
+    // Minimal particle background (same palette as main site)
+    (function() {
+      const canvas   = document.getElementById('bg-canvas');
+      const renderer = new THREE.WebGLRenderer({ canvas, alpha: true, antialias: true });
+      renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
+      renderer.setSize(window.innerWidth, window.innerHeight);
+
+      const scene  = new THREE.Scene();
+      const camera = new THREE.PerspectiveCamera(72, window.innerWidth / window.innerHeight, 0.1, 1000);
+      camera.position.z = 5;
+
+      const PCOUNT = window.innerWidth < 768 ? 600 : 1400;
+      const pPos = new Float32Array(PCOUNT * 3);
+      const pCol = new Float32Array(PCOUNT * 3);
+      for (let i = 0; i < PCOUNT; i++) {
+        pPos[i*3]   = (Math.random()-0.5)*22;
+        pPos[i*3+1] = (Math.random()-0.5)*22;
+        pPos[i*3+2] = (Math.random()-0.5)*12;
+        if (Math.random() > 0.38) { pCol[i*3]=0; pCol[i*3+1]=0.96; pCol[i*3+2]=1; }
+        else { pCol[i*3]=0.48; pCol[i*3+1]=0.23; pCol[i*3+2]=0.93; }
+      }
+      const geo = new THREE.BufferGeometry();
+      geo.setAttribute('position', new THREE.BufferAttribute(pPos, 3));
+      geo.setAttribute('color',    new THREE.BufferAttribute(pCol, 3));
+      const pts = new THREE.Points(geo, new THREE.PointsMaterial({ size: 0.022, vertexColors: true, transparent: true, opacity: 0.65, sizeAttenuation: true }));
+      scene.add(pts);
+
+      let mx=0, my=0;
+      document.addEventListener('mousemove', e => {
+        mx = (e.clientX / window.innerWidth  - 0.5) * 2;
+        my = (e.clientY / window.innerHeight - 0.5) * -2;
+      });
+      window.addEventListener('resize', () => {
+        camera.aspect = window.innerWidth / window.innerHeight;
+        camera.updateProjectionMatrix();
+        renderer.setSize(window.innerWidth, window.innerHeight);
+      });
+
+      let tx=0, ty=0;
+      (function loop() {
+        requestAnimationFrame(loop);
+        tx += (mx * 0.35 - tx) * 0.025;
+        ty += (my * 0.35 - ty) * 0.025;
+        pts.rotation.x += 0.00022;
+        pts.rotation.y += 0.00038;
+        camera.position.x += (tx * 0.4 - camera.position.x) * 0.04;
+        camera.position.y += (ty * 0.4 - camera.position.y) * 0.04;
+        renderer.render(scene, camera);
+      })();
+    })();
+  </script>
+</body>
+</html>

@@ -1,0 +1,417 @@
+<!DOCTYPE html>
+<html lang="pt-BR" data-lang="pt">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Jefferson Bernardo — Fullstack Developer</title>
+
+  <!-- SEO & Open Graph -->
+  <meta name="description" content="Jefferson Bernardo — Fullstack Developer. React, Node.js, Python, Docker. Fundador da DevLogic Studios. Disponível para projetos freelance." />
+  <meta name="author" content="Jefferson Bernardo" />
+  <meta name="keywords" content="fullstack developer, react, nodejs, python, docker, devlogic, freelance, são paulo" />
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="Jefferson Bernardo — Fullstack Developer" />
+  <meta property="og:description" content="Construindo soluções digitais com precisão e performance. Do backend robusto ao frontend imersivo." />
+  <meta property="og:image" content="assets/img/og-preview.png" />
+  <meta property="og:locale" content="pt_BR" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Jefferson Bernardo — Fullstack Developer" />
+  <meta name="twitter:description" content="Construindo soluções digitais com precisão e performance." />
+  <meta name="twitter:image" content="assets/img/og-preview.png" />
+
+  <!-- Favicon SVG inline -->
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='7' fill='%23030712'/><rect x='1' y='1' width='30' height='30' rx='6' fill='none' stroke='%2300f5ff' stroke-width='1.5' opacity='0.6'/><text x='50%' y='53%' dominant-baseline='middle' text-anchor='middle' font-family='monospace' font-weight='900' font-size='13' fill='%2300f5ff'>JB</text></svg>" />
+
+  <link rel="stylesheet" href="assets/css/style.css" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700;900&family=Inter:wght@300;400;500;600&family=JetBrains+Mono:wght@300;400;500&display=swap"
+    rel="stylesheet"
+  />
+</head>
+<body>
+
+  <!-- ======================== LOADER ======================== -->
+  <div id="loader" class="loader">
+    <div class="loader-inner">
+      <div class="loader-logo">JB<span class="accent">.</span></div>
+      <div class="loader-terminal" id="loaderTerminal"></div>
+      <div class="loader-progress">
+        <div class="loader-bar"><div class="loader-bar-fill" id="loaderFill"></div></div>
+        <span class="loader-percent" id="loaderPct">0%</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- Easter Egg (Konami Code) -->
+  <canvas id="easterCanvas"></canvas>
+  <div id="easterMsg" class="easter-msg"></div>
+
+  <canvas id="bg-canvas"></canvas>
+
+  <!-- Navigation -->
+  <nav class="nav" id="navbar">
+    <div class="nav-logo">JB<span class="accent">.</span></div>
+    <button class="nav-toggle" id="navToggle" aria-label="Menu">
+      <span></span><span></span><span></span>
+    </button>
+    <ul class="nav-links" id="navLinks">
+      <li><a href="#home"     class="nav-link" data-pt="Home"     data-en="Home">Home</a></li>
+      <li><a href="#about"    class="nav-link" data-pt="Sobre"    data-en="About">Sobre</a></li>
+      <li><a href="#skills"   class="nav-link" data-pt="Skills"   data-en="Skills">Skills</a></li>
+      <li><a href="#projects" class="nav-link" data-pt="Projetos" data-en="Projects">Projetos</a></li>
+      <li><a href="#contact"  class="nav-link" data-pt="Contato"  data-en="Contact">Contato</a></li>
+    </ul>
+    <div class="nav-right">
+      <button class="lang-toggle" id="langToggle" aria-label="Mudar idioma">
+        <span class="lang-pt">PT</span>
+        <span class="lang-sep">|</span>
+        <span class="lang-en">EN</span>
+      </button>
+      <div class="nav-status">
+        <span class="status-dot"></span>
+        <span data-pt="Disponível" data-en="Available">Disponível</span>
+      </div>
+    </div>
+  </nav>
+
+  <!-- ======================== HERO ======================== -->
+  <section id="home" class="hero">
+    <div class="hero-content">
+      <div class="hero-tag">
+        <span class="tag-line">// Fullstack Developer</span>
+      </div>
+      <h1 class="hero-name">
+        <span class="name-first" id="scramble-first">Jefferson</span>
+        <span class="name-last"  id="scramble-last">Bernardo</span>
+      </h1>
+      <div class="hero-subtitle">
+        <span id="typewriter"></span><span class="cursor-blink">|</span>
+      </div>
+      <p class="hero-description" data-pt="Construindo soluções digitais com precisão e performance.<br>Do backend robusto ao frontend imersivo." data-en="Building digital solutions with precision and performance.<br>From robust backend to immersive frontend.">
+        Construindo soluções digitais com precisão e performance.<br />
+        Do backend robusto ao frontend imersivo.
+      </p>
+      <div class="hero-cta">
+        <a href="#projects" class="btn btn-primary">
+          <span data-pt="Ver Projetos" data-en="View Projects">Ver Projetos</span>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+        </a>
+        <a href="#contact" class="btn btn-secondary" data-pt="Contato" data-en="Contact">Contato</a>
+      </div>
+      <div class="hero-stats">
+        <div class="stat">
+          <div class="stat-num-row">
+            <span class="stat-number" data-target="50">0</span><span class="stat-plus">+</span>
+          </div>
+          <span class="stat-label" data-pt="Projetos" data-en="Projects">Projetos</span>
+        </div>
+        <div class="stat-divider"></div>
+        <div class="stat">
+          <div class="stat-num-row">
+            <span class="stat-number" data-target="5">0</span><span class="stat-plus">+</span>
+          </div>
+          <span class="stat-label" data-pt="Anos Exp." data-en="Yrs Exp.">Anos Exp.</span>
+        </div>
+        <div class="stat-divider"></div>
+        <div class="stat">
+          <div class="stat-num-row">
+            <span class="stat-number" data-target="12">0</span><span class="stat-plus">+</span>
+          </div>
+          <span class="stat-label" data-pt="Tecnologias" data-en="Technologies">Tecnologias</span>
+        </div>
+      </div>
+    </div>
+    <div class="scroll-indicator">
+      <span>Scroll</span>
+      <div class="scroll-line"></div>
+    </div>
+  </section>
+
+  <!-- ======================== ABOUT ======================== -->
+  <section id="about" class="about">
+    <div class="container about-grid">
+      <div class="about-photo-col">
+        <div class="photo-frame">
+          <div class="photo-rotating-border"></div>
+          <div class="photo-inner">
+            <div class="photo-placeholder">JB</div>
+          </div>
+          <span class="hud-corner tl"></span>
+          <span class="hud-corner tr"></span>
+          <span class="hud-corner bl"></span>
+          <span class="hud-corner br"></span>
+          <div class="photo-scanlines"></div>
+        </div>
+        <div class="about-badges">
+          <span class="badge" data-pt="Fullstack Dev" data-en="Fullstack Dev">Fullstack Dev</span>
+          <span class="badge badge-green" data-pt="Disponível" data-en="Open to Work">Disponível</span>
+          <span class="badge" data-pt="5+ Anos" data-en="5+ Years">5+ Anos</span>
+        </div>
+      </div>
+
+      <div class="about-content-col">
+        <div class="section-header section-header--left">
+          <span class="section-tag" data-pt="// 02. Sobre" data-en="// 02. About">// 02. Sobre</span>
+          <h2 class="glitch-title" data-text="Sobre Mim" data-pt="Sobre Mim" data-en="About Me">Sobre Mim</h2>
+          <p data-pt="Desenvolvedor, builder e fundador da DevLogic Studios" data-en="Developer, builder and founder of DevLogic Studios">Desenvolvedor, builder e fundador da DevLogic Studios</p>
+        </div>
+        <p class="about-bio" data-pt="Desenvolvedor Fullstack apaixonado por criar produtos digitais que combinam performance técnica com experiência de usuário de alto nível. Trabalho com o stack completo — desde APIs robustas em Python e Node.js até interfaces modernas em React e Next.js, sempre com atenção aos detalhes que fazem a diferença entre um produto funcional e um produto memorável." data-en="Fullstack Developer passionate about creating digital products that combine technical performance with high-level user experience. I work across the full stack — from robust APIs in Python and Node.js to modern interfaces in React and Next.js, always paying attention to the details that make the difference between a functional product and a memorable one.">
+          Desenvolvedor Fullstack apaixonado por criar produtos digitais que combinam
+          performance técnica com experiência de usuário de alto nível. Trabalho com
+          o stack completo — desde APIs robustas em Python e Node.js até interfaces
+          modernas em React e Next.js, sempre com atenção aos detalhes que fazem a
+          diferença entre um produto funcional e um produto memorável.
+        </p>
+        <p class="about-bio">
+          <span data-pt="Fundei a" data-en="I founded">Fundei a</span>
+          <strong class="accent"> DevLogic Studios </strong>
+          <span data-pt="para transformar ideias em soluções reais. Acredito que código limpo, arquitetura sólida e design intencional caminham juntos." data-en="to transform ideas into real solutions. I believe clean code, solid architecture, and intentional design go hand in hand.">para transformar ideias em soluções reais. Acredito que código limpo, arquitetura sólida e design intencional caminham juntos.</span>
+        </p>
+
+        <div class="timeline">
+          <div class="timeline-item">
+            <div class="timeline-marker"><div class="timeline-dot"></div><div class="timeline-line"></div></div>
+            <div class="timeline-body">
+              <span class="timeline-year" data-pt="2024 — Presente" data-en="2024 — Present">2024 — Presente</span>
+              <h4>DevLogic Studios</h4>
+              <p data-pt="Fundador &amp; Fullstack Developer — criação de produtos, sistemas e sites" data-en="Founder &amp; Fullstack Developer — building products, systems and websites">Fundador &amp; Fullstack Developer — criação de produtos, sistemas e sites</p>
+            </div>
+          </div>
+          <div class="timeline-item">
+            <div class="timeline-marker"><div class="timeline-dot"></div><div class="timeline-line"></div></div>
+            <div class="timeline-body">
+              <span class="timeline-year">2022 — 2024</span>
+              <h4 data-pt="Desenvolvedor Freelance" data-en="Freelance Developer">Desenvolvedor Freelance</h4>
+              <p data-pt="Projetos web, APIs RESTful e soluções fullstack para clientes nacionais" data-en="Web projects, RESTful APIs and fullstack solutions for national clients">Projetos web, APIs RESTful e soluções fullstack para clientes nacionais</p>
+            </div>
+          </div>
+          <div class="timeline-item">
+            <div class="timeline-marker"><div class="timeline-dot"></div><div class="timeline-line"></div></div>
+            <div class="timeline-body">
+              <span class="timeline-year">2020 — 2022</span>
+              <h4 data-pt="Desenvolvimento Frontend" data-en="Frontend Development">Desenvolvimento Frontend</h4>
+              <p data-pt="Entrada no mercado com foco em interfaces React e UX" data-en="Entered the market focused on React interfaces and UX">Entrada no mercado com foco em interfaces React e UX</p>
+            </div>
+          </div>
+          <div class="timeline-item timeline-item--last">
+            <div class="timeline-marker"><div class="timeline-dot"></div></div>
+            <div class="timeline-body">
+              <span class="timeline-year">2019</span>
+              <h4 data-pt="Início da Jornada" data-en="The Beginning">Início da Jornada</h4>
+              <p data-pt="Primeiras linhas de código — HTML, CSS e JavaScript" data-en="First lines of code — HTML, CSS and JavaScript">Primeiras linhas de código — HTML, CSS e JavaScript</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ======================== SKILLS ======================== -->
+  <section id="skills" class="skills">
+    <div class="container">
+      <div class="section-header">
+        <span class="section-tag" data-pt="// 03. Skills" data-en="// 03. Skills">// 03. Skills</span>
+        <h2 class="glitch-title" data-text="Tecnologias &amp; Ferramentas" data-pt="Tecnologias &amp; Ferramentas" data-en="Technologies &amp; Tools">Tecnologias &amp; Ferramentas</h2>
+        <p data-pt="Stack completo — do banco de dados à interface" data-en="Full stack — from database to interface">Stack completo — do banco de dados à interface</p>
+      </div>
+      <div class="skills-grid" id="skillsGrid"></div>
+    </div>
+  </section>
+
+  <!-- ======================== PROJECTS ======================== -->
+  <section id="projects" class="projects">
+    <div class="container">
+      <div class="section-header">
+        <span class="section-tag" data-pt="// 04. Projetos" data-en="// 04. Projects">// 04. Projetos</span>
+        <h2 class="glitch-title" data-text="Trabalhos em Destaque" data-pt="Trabalhos em Destaque" data-en="Featured Work">Trabalhos em Destaque</h2>
+        <p data-pt="Soluções que entregam resultado real" data-en="Solutions that deliver real results">Soluções que entregam resultado real</p>
+      </div>
+      <div class="projects-grid" id="projectsGrid"></div>
+    </div>
+  </section>
+
+  <!-- ======================== CONTACT ======================== -->
+  <section id="contact" class="contact">
+    <div class="container">
+      <div class="section-header">
+        <span class="section-tag" data-pt="// 05. Contato" data-en="// 05. Contact">// 05. Contato</span>
+        <h2 class="glitch-title" data-text="Vamos Trabalhar Juntos" data-pt="Vamos Trabalhar Juntos" data-en="Let's Work Together">Vamos Trabalhar Juntos</h2>
+        <p data-pt="Disponível para projetos freelance e novas oportunidades" data-en="Available for freelance projects and new opportunities">Disponível para projetos freelance e novas oportunidades</p>
+      </div>
+
+      <div class="contact-container">
+        <!-- Left Column: Operator Card + Contact Cards -->
+        <div class="contact-info">
+
+          <!-- Operator Status Card -->
+          <div class="operator-card">
+            <div class="operator-card-header">
+              <div class="operator-avatar">JB</div>
+              <div class="operator-id">
+                <span class="operator-name">Jefferson Bernardo</span>
+                <span class="operator-role" data-pt="Fullstack Developer" data-en="Fullstack Developer">Fullstack Developer</span>
+              </div>
+              <div class="operator-badge">
+                <span class="status-dot"></span>
+                <span data-pt="Online" data-en="Online">Online</span>
+              </div>
+            </div>
+
+            <div class="operator-stats">
+              <div class="operator-stat">
+                <span class="operator-stat-label" data-pt="LOCALIZAÇÃO" data-en="LOCATION">LOCALIZAÇÃO</span>
+                <span class="operator-stat-value">São Paulo, BR</span>
+              </div>
+              <div class="operator-stat">
+                <span class="operator-stat-label" data-pt="FUSO HORÁRIO" data-en="TIMEZONE">FUSO HORÁRIO</span>
+                <span class="operator-stat-value">GMT−3</span>
+              </div>
+              <div class="operator-stat">
+                <span class="operator-stat-label" data-pt="RESPOSTA" data-en="RESPONSE">RESPOSTA</span>
+                <span class="operator-stat-value">&lt; 24h</span>
+              </div>
+              <div class="operator-stat">
+                <span class="operator-stat-label" data-pt="DISPONÍVEL" data-en="OPEN TO">DISPONÍVEL</span>
+                <span class="operator-stat-value" data-pt="Freelance · CLT · PJ" data-en="Freelance · Full-time · PJ">Freelance · CLT · PJ</span>
+              </div>
+            </div>
+
+            <div class="operator-terminal">
+              <span id="opTermLine">&gt; sys.status: ONLINE</span><span class="op-cursor"></span>
+            </div>
+          </div>
+
+          <!-- divider label -->
+          <p class="contact-column-label" data-pt="// canais de contato" data-en="// contact channels">// canais de contato</p>
+          <a href="mailto:jeeeff07@gmail.com" class="contact-card">
+            <div class="contact-icon-wrap">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+                <path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/>
+              </svg>
+            </div>
+            <div class="contact-text">
+              <span class="contact-label">Email</span>
+              <span class="contact-value">jeeeff07@gmail.com</span>
+            </div>
+            <svg class="contact-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+          </a>
+
+          <a href="https://wa.me/5511966594720" target="_blank" rel="noopener" class="contact-card contact-card--whatsapp">
+            <div class="contact-icon-wrap">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+                <path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/>
+              </svg>
+            </div>
+            <div class="contact-text">
+              <span class="contact-label">WhatsApp</span>
+              <span class="contact-value">(11) 96659-4720</span>
+            </div>
+            <svg class="contact-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+          </a>
+
+          <a href="https://github.com/Jeeeff" target="_blank" rel="noopener" class="contact-card">
+            <div class="contact-icon-wrap">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+                <path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 4.77 5.07 5.07 0 0 0 19.91 1S18.73.65 16 2.48a13.38 13.38 0 0 0-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 0 0 5 4.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 18.13V22"/>
+              </svg>
+            </div>
+            <div class="contact-text">
+              <span class="contact-label">GitHub</span>
+              <span class="contact-value">github.com/Jeeeff</span>
+            </div>
+            <svg class="contact-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+          </a>
+
+          <a href="https://www.linkedin.com/in/jefferson-bernardo-853185a7" target="_blank" rel="noopener" class="contact-card">
+            <div class="contact-icon-wrap">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+                <path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"/>
+                <rect x="2" y="9" width="4" height="12"/><circle cx="4" cy="4" r="2"/>
+              </svg>
+            </div>
+            <div class="contact-text">
+              <span class="contact-label">LinkedIn</span>
+              <span class="contact-value">jefferson-bernardo</span>
+            </div>
+            <svg class="contact-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+          </a>
+        </div>
+
+        <!-- Chatbot -->
+        <div class="chatbot" id="chatbot">
+          <div class="chatbot-header">
+            <div class="chatbot-avatar">JB</div>
+            <div class="chatbot-info">
+              <span class="chatbot-name">Jefferson AI</span>
+              <span class="chatbot-status">
+                <span class="status-dot"></span>
+                <span data-pt="Online agora" data-en="Online now">Online agora</span>
+              </span>
+            </div>
+            <div class="chatbot-header-tag" data-pt="Assistente Virtual" data-en="Virtual Assistant">Assistente Virtual</div>
+          </div>
+          <div class="chatbot-messages" id="chatMessages"></div>
+          <div class="chatbot-quickreplies" id="quickReplies"></div>
+          <div class="chatbot-input-row">
+            <input type="text" id="chatInput" autocomplete="off" data-pt-placeholder="Digite uma pergunta..." data-en-placeholder="Type a question..." placeholder="Digite uma pergunta..." />
+            <button id="chatSend" aria-label="Enviar">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <line x1="22" y1="2" x2="11" y2="13"/><polygon points="22 2 15 22 11 13 2 9 22 2"/>
+              </svg>
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer class="footer">
+    <div class="footer-content">
+      <span class="footer-logo">JB<span class="accent">.</span></span>
+
+      <!-- Social icon buttons -->
+      <div class="footer-socials">
+        <a href="mailto:jeeeff07@gmail.com" class="footer-social-btn footer-social-btn--email" title="Email" aria-label="Email">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+            <path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/>
+          </svg>
+          <span>Email</span>
+        </a>
+        <a href="https://wa.me/5511966594720" target="_blank" rel="noopener" class="footer-social-btn footer-social-btn--whatsapp" title="WhatsApp" aria-label="WhatsApp">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+            <path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/>
+          </svg>
+          <span>WhatsApp</span>
+        </a>
+        <a href="https://www.linkedin.com/in/jefferson-bernardo-853185a7" target="_blank" rel="noopener" class="footer-social-btn footer-social-btn--linkedin" title="LinkedIn" aria-label="LinkedIn">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+            <path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"/>
+            <rect x="2" y="9" width="4" height="12"/><circle cx="4" cy="4" r="2"/>
+          </svg>
+          <span>LinkedIn</span>
+        </a>
+        <a href="https://github.com/Jeeeff" target="_blank" rel="noopener" class="footer-social-btn footer-social-btn--github" title="GitHub" aria-label="GitHub">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+            <path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 4.77 5.07 5.07 0 0 0 19.91 1S18.73.65 16 2.48a13.38 13.38 0 0 0-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 0 0 5 4.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 18.13V22"/>
+          </svg>
+          <span>GitHub</span>
+        </a>
+      </div>
+
+      <div class="footer-links">
+        <a href="#home"     data-pt="Home"     data-en="Home">Home</a>
+        <a href="#about"    data-pt="Sobre"    data-en="About">Sobre</a>
+        <a href="#skills"   data-pt="Skills"   data-en="Skills">Skills</a>
+        <a href="#projects" data-pt="Projetos" data-en="Projects">Projetos</a>
+      </div>
+    </div>
+  </footer>
+
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/ScrollTrigger.min.js"></script>
+  <script src="assets/js/main.js"></script>
+</body>
+</html>
