@@ -375,6 +375,54 @@ function renderQuickReplies(lang) {
     e.preventDefault();
     setLab(!active);
   });
+
+  // Forward de pointer pro iframe mesmo quando pointer-events:none.
+  // Throttled em rAF pra não floodar postMessage.
+  let pending = null;
+  function flush() {
+    pending = null;
+    if (!iframe.contentWindow) return;
+    try { iframe.contentWindow.postMessage(pointerMsg, '*'); } catch (_) {}
+  }
+  let pointerMsg = null;
+  function postPointer(msg) {
+    pointerMsg = msg;
+    if (pending === null) pending = requestAnimationFrame(flush);
+  }
+
+  window.addEventListener('mousemove', (e) => {
+    if (active) return; // em Lab mode o iframe recebe direto
+    const rect = iframe.getBoundingClientRect();
+    postPointer({
+      type: 'bolinhas:pointer',
+      x: e.clientX - rect.left,
+      y: e.clientY - rect.top,
+      active: true,
+    });
+  }, { passive: true });
+
+  window.addEventListener('mouseout', (e) => {
+    if (active) return;
+    if (e.relatedTarget === null) {
+      postPointer({ type: 'bolinhas:pointer', active: false });
+    }
+  });
+
+  // Clique no fundo (não em elementos interativos) → shockwave
+  window.addEventListener('click', (e) => {
+    if (active) return;
+    const t = e.target;
+    // Se clicou em algo interativo (link, botão, input), não dispara shockwave
+    if (t && t.closest && t.closest('a, button, input, textarea, .project-card, .contact-card, .skill-card, .chatbot')) return;
+    const rect = iframe.getBoundingClientRect();
+    try {
+      iframe.contentWindow && iframe.contentWindow.postMessage({
+        type: 'bolinhas:click',
+        x: e.clientX - rect.left,
+        y: e.clientY - rect.top,
+      }, '*');
+    } catch (_) {}
+  });
 })();
 
 /* ============================================================
