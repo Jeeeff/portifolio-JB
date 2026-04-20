@@ -64,9 +64,10 @@ body::after {
   pointer-events: none;
   background: #030712;
 }
+/* !important pra vencer os estilos inline de fallback */
 body.lab-active #bolinhas-bg {
-  pointer-events: auto;
-  z-index: 100; /* sobe acima do conteúdo pra receber interação */
+  pointer-events: auto !important;
+  z-index: 100 !important;
 }
 
 /* Botão flutuante Modo Lab */

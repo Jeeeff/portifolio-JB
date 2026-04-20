@@ -353,6 +353,9 @@ function renderQuickReplies(lang) {
   function setLab(on) {
     active = on;
     document.body.classList.toggle('lab-active', active);
+    // Aplica direto no elemento pra vencer os estilos inline de fallback
+    iframe.style.pointerEvents = active ? 'auto' : 'none';
+    iframe.style.zIndex = active ? '100' : '0';
     btn.textContent = active ? '×' : '🫧';
     btn.setAttribute('aria-label', active ? 'Sair do Modo Lab' : 'Modo Lab (tecla L)');
     btn.setAttribute('title', active ? 'Sair (L)' : 'Modo Lab (L)');
