@@ -18,6 +18,13 @@ const SKILLS = [
 
 const PROJECTS = [
   {
+    icon: '🫧', title: 'Bolinhas Voadoras',
+    desc: { pt: 'Simulador interativo de física de partículas com arquitetura plugin-based. Forças, colisões via spatial hash e suporte a giroscópio — é o background animado deste site.', en: 'Interactive particle physics simulator with plugin-based architecture. Forces, spatial-hash collisions and gyroscope support — this site\'s animated background.' },
+    tags: ['Next.js', 'TypeScript', 'Canvas 2D', 'Physics'],
+    github: 'https://github.com/Jeeeff/bolinhas', live: 'https://bolinhas-tau.vercel.app/',
+    visitLabel: { pt: 'Abrir simulador', en: 'Open simulator' },
+  },
+  {
     icon: '📦', title: 'VilPack',
     desc: { pt: 'Plataforma de embalagens inteligentes e personalizadas. Sistema completo com catálogo, cotação online e gestão de pedidos.', en: 'Smart and personalized packaging platform. Complete system with catalog, online quotes and order management.' },
     tags: ['Next.js', 'Node.js', 'PostgreSQL', 'Docker'],
@@ -334,94 +341,37 @@ function renderQuickReplies(lang) {
 })();
 
 /* ============================================================
-   THREE.JS — Particles + Constellation
+   MODO LAB — toggle do iframe Bolinhas Voadoras
    ============================================================ */
-(function initThree() {
-  const canvas   = document.getElementById('bg-canvas');
-  const renderer = new THREE.WebGLRenderer({ canvas, alpha: true, antialias: true });
-  renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
-  renderer.setSize(window.innerWidth, window.innerHeight);
+(function initLabMode() {
+  const iframe = document.getElementById('bolinhas-bg');
+  const btn    = document.getElementById('labToggle');
+  if (!iframe || !btn) return;
 
-  const scene  = new THREE.Scene();
-  const camera = new THREE.PerspectiveCamera(72, window.innerWidth / window.innerHeight, 0.1, 1000);
-  camera.position.z = 5;
+  let active = false;
 
-  // Particles
-  const PCOUNT = window.innerWidth < 768 ? 800 : 2000;
-  const pPos = new Float32Array(PCOUNT * 3);
-  const pCol = new Float32Array(PCOUNT * 3);
-  for (let i = 0; i < PCOUNT; i++) {
-    pPos[i*3] = (Math.random()-0.5)*22; pPos[i*3+1] = (Math.random()-0.5)*22; pPos[i*3+2] = (Math.random()-0.5)*12;
-    if (Math.random() > 0.38) { pCol[i*3]=0; pCol[i*3+1]=0.96; pCol[i*3+2]=1; }
-    else { pCol[i*3]=0.48; pCol[i*3+1]=0.23; pCol[i*3+2]=0.93; }
-  }
-  const pGeo = new THREE.BufferGeometry();
-  pGeo.setAttribute('position', new THREE.BufferAttribute(pPos, 3));
-  pGeo.setAttribute('color',    new THREE.BufferAttribute(pCol, 3));
-  const particles = new THREE.Points(pGeo, new THREE.PointsMaterial({ size: 0.022, vertexColors: true, transparent: true, opacity: 0.7, sizeAttenuation: true }));
-  scene.add(particles);
-
-  // Constellation
-  const NC = window.innerWidth < 768 ? 50 : 90;
-  const DIST = 3.2;
-  const nPos = new Float32Array(NC * 3);
-  const nVel = new Float32Array(NC * 3);
-  for (let i = 0; i < NC; i++) {
-    nPos[i*3]=(Math.random()-0.5)*18; nPos[i*3+1]=(Math.random()-0.5)*18; nPos[i*3+2]=(Math.random()-0.5)*6;
-    nVel[i*3]=(Math.random()-0.5)*0.004; nVel[i*3+1]=(Math.random()-0.5)*0.004; nVel[i*3+2]=(Math.random()-0.5)*0.002;
-  }
-  const MAX = NC*(NC-1)/2;
-  const lPos = new Float32Array(MAX*2*3);
-  const lCol = new Float32Array(MAX*2*3);
-  const lGeo = new THREE.BufferGeometry();
-  lGeo.setAttribute('position', new THREE.BufferAttribute(lPos, 3));
-  lGeo.setAttribute('color',    new THREE.BufferAttribute(lCol, 3));
-  lGeo.setDrawRange(0, 0);
-  const lineMesh = new THREE.LineSegments(lGeo, new THREE.LineBasicMaterial({ vertexColors: true, transparent: true, opacity: 0.32 }));
-  scene.add(lineMesh);
-
-  function updateConst() {
-    for (let i = 0; i < NC; i++) {
-      nPos[i*3]+=nVel[i*3]; nPos[i*3+1]+=nVel[i*3+1]; nPos[i*3+2]+=nVel[i*3+2];
-      if (Math.abs(nPos[i*3])>9) nVel[i*3]*=-1;
-      if (Math.abs(nPos[i*3+1])>9) nVel[i*3+1]*=-1;
-      if (Math.abs(nPos[i*3+2])>3) nVel[i*3+2]*=-1;
-    }
-    let li = 0;
-    for (let a = 0; a < NC; a++) {
-      for (let b = a+1; b < NC; b++) {
-        const dx=nPos[a*3]-nPos[b*3], dy=nPos[a*3+1]-nPos[b*3+1], dz=nPos[a*3+2]-nPos[b*3+2];
-        const d = Math.sqrt(dx*dx+dy*dy+dz*dz);
-        if (d < DIST) {
-          const al = 1-d/DIST, base = li*6;
-          lPos[base]=nPos[a*3]; lPos[base+1]=nPos[a*3+1]; lPos[base+2]=nPos[a*3+2];
-          lPos[base+3]=nPos[b*3]; lPos[base+4]=nPos[b*3+1]; lPos[base+5]=nPos[b*3+2];
-          lCol[base]=0; lCol[base+1]=al*0.9; lCol[base+2]=al;
-          lCol[base+3]=0; lCol[base+4]=al*0.9; lCol[base+5]=al;
-          li++;
-        }
-      }
-    }
-    lGeo.attributes.position.needsUpdate = true;
-    lGeo.attributes.color.needsUpdate    = true;
-    lGeo.setDrawRange(0, li*2);
+  function setLab(on) {
+    active = on;
+    document.body.classList.toggle('lab-active', active);
+    btn.textContent = active ? '×' : '🫧';
+    btn.setAttribute('aria-label', active ? 'Sair do Modo Lab' : 'Modo Lab (tecla L)');
+    btn.setAttribute('title', active ? 'Sair (L)' : 'Modo Lab (L)');
+    // Informa o iframe pra abrir/fechar o painel de controles do simulador
+    try {
+      iframe.contentWindow && iframe.contentWindow.postMessage(
+        { type: 'bolinhas:setPanel', open: active }, '*'
+      );
+    } catch (_) { /* cross-origin ok, só ignora */ }
   }
 
-  let mx=0,my=0,tx=0,ty=0,scrollY=0;
-  document.addEventListener('mousemove', e => { mx=(e.clientX/window.innerWidth-0.5)*2; my=(e.clientY/window.innerHeight-0.5)*-2; });
-  window.addEventListener('scroll', () => { scrollY = window.scrollY; }, { passive: true });
-  window.addEventListener('resize', () => { camera.aspect=window.innerWidth/window.innerHeight; camera.updateProjectionMatrix(); renderer.setSize(window.innerWidth, window.innerHeight); });
-
-  (function loop() {
-    requestAnimationFrame(loop);
-    tx+=(mx*0.45-tx)*0.025; ty+=(my*0.45-ty)*0.025;
-    particles.rotation.x+=0.00022; particles.rotation.y+=0.00038;
-    camera.position.x+=(tx*0.5-camera.position.x)*0.04;
-    camera.position.y+=(ty*0.5-scrollY*0.0008-camera.position.y)*0.04;
-    camera.position.z+=(Math.max(3.5, 5-scrollY*0.0005)-camera.position.z)*0.03;
-    updateConst();
-    renderer.render(scene, camera);
-  })();
+  btn.addEventListener('click', () => setLab(!active));
+  window.addEventListener('keydown', (e) => {
+    if (e.key !== 'l' && e.key !== 'L') return;
+    const t = e.target;
+    if (t && (t.tagName === 'INPUT' || t.tagName === 'TEXTAREA')) return;
+    e.preventDefault();
+    setLab(!active);
+  });
 })();
 
 /* ============================================================

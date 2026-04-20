@@ -47,7 +47,12 @@
   <canvas id="easterCanvas"></canvas>
   <div id="easterMsg" class="easter-msg"></div>
 
-  <canvas id="bg-canvas"></canvas>
+  <!-- Background animado: Bolinhas Voadoras como iframe -->
+  <iframe id="bolinhas-bg" src="https://bolinhas-tau.vercel.app/?mode=bg" title="Bolinhas Voadoras" loading="eager"></iframe>
+
+  <!-- Modo Lab (toggle) -->
+  <button id="labToggle" class="lab-toggle" aria-label="Modo Lab (tecla L)" title="Modo Lab (L)">🫧</button>
+  <div id="labHint" class="lab-hint">pressione <kbd>L</kbd> <span data-pt="para o lab" data-en="for lab">para o lab</span></div>
 
   <!-- Navigation -->
   <nav class="nav" id="navbar">
@@ -409,7 +414,6 @@
     </div>
   </footer>
 
-  <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
   <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
   <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/ScrollTrigger.min.js"></script>
   <script src="assets/js/main.js"></script>
